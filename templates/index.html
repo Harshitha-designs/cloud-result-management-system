@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marks & Result Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <h1>Cloud-Based Marks & Result Management System</h1>
+
+    <!-- LOGOUT BUTTON (NEW FIX) -->
+    <div style="text-align:right;">
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+    <hr>
+
+    <!-- STUDENT TABLE -->
+    <h2>Student Records</h2>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Semester</th>
+            <th>Year</th>
+        </tr>
+
+        {% for student in students %}
+        <tr>
+            <td>{{ student[0] }}</td>
+            <td>{{ student[1] }}</td>
+            <td>{{ student[2] }}</td>
+            <td>{{ student[3] }}</td>
+            <td>{{ student[4] }}</td>
+            <td>{{ student[5] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br><br>
+
+    <!-- ACTION BUTTONS -->
+    <a href="{{ url_for('add_student') }}">Add New Student</a>
+
+    &nbsp;&nbsp;
+
+    <a href="{{ url_for('add_marks') }}">Add Marks</a>
+
+    &nbsp;&nbsp;
+
+    <a href="{{ url_for('results') }}">View Results</a>
+
+</body>
+</html>
